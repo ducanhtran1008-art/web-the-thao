@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Thư Viện Ảnh Lionel Messi</title>
+    <style>
+        /* Toàn bộ mã hiệu ứng CSS của trang web */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f3f5;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        header h1 {
+            color: #1a252f;
+            margin-bottom: 20px;
+        }
+
+        /* Khung hiển thị ảnh lớn ở giữa */
+        #image {
+            width: 80%;
+            max-width: 650px;
+            height: 400px;
+            border: 5px solid #1a252f;
+            margin: 0 auto 30px auto;
+            background-color: #8e44ad;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: #ffffff;
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: background-image 0.3s ease;
+        }
+
+        /* Vùng chứa các ảnh nhỏ phía dưới */
+        .gallery {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        /* Định kiểu cho từng ảnh nhỏ */
+        .preview {
+            width: 150px;
+            height: 100px;
+            border: 3px solid #bdc3c7;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.2s ease;
+            object-fit: cover;
+        }
+
+        /* Hiệu ứng phóng to nhẹ khi di chuột vào ảnh nhỏ */
+        .preview:hover {
+            border-color: #1a252f;
+            transform: scale(1.05);
+        }
+
+        footer {
+            margin-top: 40px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Thư Viện Ảnh Tương Tác - Lionel Messi</h1>
+    </header>
+
+    <div id="image">
+        Di chuột qua hình ảnh bên dưới để hiển thị tại đây.
+    </div>
+
+    <div class="gallery">
+        <img class="preview" 
+             src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=500" 
+             alt="Messi nâng cao cúp vàng World Cup 2022 vĩ đại" 
+             onmouseover="upDate(this)" 
+             onmouseout="unDo()">
+
+        <img class="preview" 
+             src="https://images.unsplash.com/photo-1544698310-74ea9d1c8258?w=500" 
+             alt="Huyền thoại Messi trong màu áo đội tuyển Argentina" 
+             onmouseover="upDate(this)" 
+             onmouseout="unDo()">
+
+        <img class="preview" 
+             src="https://images.unsplash.com/photo-1518063319789-7217e6706b04?w=500" 
+             alt="Messi chiến thắng danh hiệu Quả Bóng Vàng thứ 8" 
+             onmouseover="upDate(this)" 
+             onmouseout="unDo()">
+    </div>
+
+    <footer>
+        <p>© 2026 Thiết kế bởi Trần Đức Anh - Bài tập JavaScript tương tác</p>
+    </footer>
+
+    <script>
+        // Hàm chạy khi DI CHUỘT VÀO ảnh nhỏ
+        function upDate(previewPic) {
+            // In thông tin ra console kiểm tra log theo yêu cầu đề bài
+            console.log("Di chuột qua ảnh:", previewPic.alt, previewPic.src);
+            
+            var displayImage = document.getElementById("image");
+            
+            // 1. Thay đổi hình nền của khung lớn thành ảnh nhỏ tương ứng
+            displayImage.style.backgroundImage = "url('" + previewPic.src + "')";
+            
+            // 2. Thay đổi chữ hiển thị thành nội dung mô tả (alt) của ảnh nhỏ
+            displayImage.innerHTML = previewPic.alt;
+        }
+
+        // Hàm chạy khi RỜI CHUỘT KHỎI ảnh nhỏ
+        function unDo() {
+            var displayImage = document.getElementById("image");
+            
+            // 1. Xóa hình nền trở về trống như ban đầu
+            displayImage.style.backgroundImage = "url('')";
+            
+            // 2. Khôi phục lại dòng chữ hướng dẫn ban đầu
+            displayImage.innerHTML = "Di chuột qua hình ảnh bên dưới để hiển thị tại đây.";
+        }
+    </script>
+</body>
+</html>
